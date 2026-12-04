@@ -17,6 +17,9 @@ jobs:
       - name: Build
         run: |
           sed -i '/kernelsu/Id' drivers/Kconfig drivers/Makefile Makefile
+          sed -i '/CONFIG_KSU/d' arch/arm64/configs/earth_defconfig
+          echo "CONFIG_KSU=n" >> arch/arm64/configs/earth_defconfig
+          echo "CONFIG_KSU_SUSFS=n" >> arch/arm64/configs/earth_defconfig
           make O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- earth_defconfig
           make -j$(nproc) O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu-
 
