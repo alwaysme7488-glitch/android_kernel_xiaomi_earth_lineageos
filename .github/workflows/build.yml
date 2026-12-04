@@ -12,10 +12,13 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential cpio curl flex git libelf-dev libssl-dev python3 zip
+          sudo apt-get install -y bc bison build-essential cpio curl flex git libelf-dev libssl-dev python3 zip wget
 
-      - name: Clone Clang
-        run: git clone --depth=1 https://gitlab.com clang
+      - name: Download Clang
+        run: |
+          mkdir -p clang
+          wget -q https://github.com -O clang.tar.gz
+          tar -xf clang.tar.gz -C clang
 
       - name: Build
         run: |
