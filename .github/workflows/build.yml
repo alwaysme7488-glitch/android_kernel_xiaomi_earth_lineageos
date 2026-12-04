@@ -16,7 +16,9 @@ jobs:
 
       - name: Build
         run: |
-          git submodule update --init --depth=1 KernelSU-Next SukiSU
+          git submodule update --init --depth=1 KernelSU-Next
+          echo "CONFIG_KSU=y" >> arch/arm64/configs/earth_defconfig
+          echo "CONFIG_KSU_SUSFS=y" >> arch/arm64/configs/earth_defconfig
           make O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- earth_defconfig
           make -j$(nproc) O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- || make -j1 O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu-
 
