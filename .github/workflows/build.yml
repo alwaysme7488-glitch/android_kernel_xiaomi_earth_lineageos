@@ -9,20 +9,13 @@ jobs:
         with:
           depth: 1
 
-      - name: Install Dependencies
+      - name: Install Dependencies & Clang
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential cpio curl flex git libelf-dev libssl-dev python3 zip wget
-
-      - name: Download Clang
-        run: |
-          mkdir -p clang
-          wget -q https://github.com -O clang.tar.gz
-          tar -xf clang.tar.gz -C clang
+          sudo apt-get install -y bc bison build-essential cpio curl flex git libelf-dev libssl-dev python3 zip clang lld llvm gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
 
       - name: Build
         run: |
-          export PATH="$GITHUB_WORKSPACE/clang/bin:$PATH"
           make O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- earth_defconfig
           make -j$(nproc) O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu-
 
