@@ -16,7 +16,7 @@ jobs:
 
       - name: Build
         run: |
-          sed -i '/kernelsu\/Kconfig/d' drivers/Kconfig
+          sed -i '/kernelsu/Id' drivers/Kconfig drivers/Makefile Makefile
           make O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- earth_defconfig
           make -j$(nproc) O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu-
 
